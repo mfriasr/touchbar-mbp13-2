@@ -1,0 +1,20 @@
+--- a/apple-ib-tb.c
++++ b/apple-ib-tb.c
+@@ -171,7 +171,7 @@
+ 
+ 	#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,15,0)
+ 	/* MBP14,3: input device that will emit MT touches in display mode */
+-	struct tb_touch       touch;
++// 	struct tb_touch       touch;
+ 	#endif
+ 
+ };
+@@ -1090,7 +1090,7 @@
+ 		tb_dev->cur_tb_disp = APPLETB_CMD_DISP_OFF;
+ 
+ 		appletb_update_touchbar(tb_dev, false);
+-		#if LINUX_VERSION_CODE >= KERNEL_VERSION(6,15,0)
++		#if 0
+ 		/* MBP14,3: set up an input device for display-mode touches.
+ 		* NOTE: This only allocates/registers the input device. You still need to
+ 		*       feed touch samples into it (see tb_handle_touch_report()).
