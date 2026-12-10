@@ -39,3 +39,7 @@ Funciona: Esc, brillo de pantalla, brillo de teclado, multimedia y volumen. Con 
 - DKMS recompila el driver solo cuando se actualiza el kernel.
 - Créditos: driver original de Ronald Tschalär (macbook12-spi-driver),
   fork de F13-Kr1pt0n. El driver tiene licencia GPL-2.0.
+
+## Licencia y garantía
+
+GPL-2.0, igual que el driver original. Se entrega tal cual, sin garantía: úsalo bajo tu propio riesgo.
