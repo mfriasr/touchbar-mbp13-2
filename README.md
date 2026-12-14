@@ -43,3 +43,7 @@ Funciona: Esc, brillo de pantalla, brillo de teclado, multimedia y volumen. Con 
 ## Licencia y garantía
 
 GPL-2.0, igual que el driver original. Se entrega tal cual, sin garantía: úsalo bajo tu propio riesgo.
+
+## Nota: apagado por inactividad
+
+El driver apaga la Touch Bar tras 5 minutos sin uso y en kernel 7 no vuelve a despertar. Por eso esta configuración usa idle_timeout=-1 (siempre encendida) y desactiva la suspensión USB del iBridge.
