@@ -1,5 +1,7 @@
 # Touch Bar en MacBook Pro 13" 2016 (MacBookPro13,2) con Linux kernel 7.x
 
+> Guía completa del MacBook Pro 2016 con Linux (sonido, Bluetooth, teclado, discos): [GUIA.md](GUIA.md)
+
 Probado en Xubuntu 26.04 LTS (kernel 7.0.0-48-generic), MacBook Pro 13" 2016 con Touch Bar y chip T1.
 
 Funciona: Esc, brillo de pantalla, brillo de teclado, multimedia y volumen. Con fn: F1-F12.
