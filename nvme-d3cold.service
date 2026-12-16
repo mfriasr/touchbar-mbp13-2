@@ -1,0 +1,9 @@
+[Unit]
+Description=Evitar que el NVMe Apple entre en D3cold (arregla el despertar)
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'echo 0 > /sys/bus/pci/devices/0000:01:00.0/d3cold_allowed'
+
+[Install]
+WantedBy=multi-user.target

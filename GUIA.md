@@ -12,6 +12,8 @@ Guía probada en Xubuntu 26.04 LTS, kernel 7.0.0-48-generic.
 | Bluetooth | Funciona | Blueman |
 | Parlantes | Funcionan | Driver davidjo/snd_hda_macbookpro |
 | Discos externos NTFS | Funcionan | ntfs-3g |
+| Suspensión | Funciona | Ver abajo |
+| Cámara FaceTime | Funciona | De fábrica |
 | Wi-Fi interno (BCM43602) | No funciona | El firmware falla al iniciar; usa cable, adaptador USB o compartir internet desde el celular |
 
 ## Touch Bar
@@ -55,3 +57,17 @@ Cambia `sdX1` por tu disco; revísalo con `lsblk -f`.
 ## Wi-Fi interno
 
 Se probó `feature_disable=0x82000` y un archivo NVRAM, sin éxito. Las alternativas son un adaptador USB-C a Ethernet, un adaptador Wi-Fi USB con chip MediaTek, o compartir internet desde el iPhone por cable USB.
+
+## Suspensión (dormir al cerrar la tapa)
+
+Síntoma: el Mac se duerme pero nunca despierta (hay que forzar el reinicio). Causa: el disco NVMe Apple S3X no vuelve del modo D3cold.
+
+    sudo cp nvme-d3cold.service /etc/systemd/system/
+    sudo systemctl enable --now nvme-d3cold.service
+    sudo cp blacklist-brcmfmac.conf /etc/modprobe.d/
+    sudo update-initramfs -u
+
+Además, en Xfce la tapa viene configurada para solo apagar la pantalla. Para que se duerma:
+
+    xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/lid-action-on-battery -n -t int -s 1
+    xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/lid-action-on-ac -n -t int -s 1
