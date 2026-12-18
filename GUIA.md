@@ -71,3 +71,22 @@ Además, en Xfce la tapa viene configurada para solo apagar la pantalla. Para qu
 
     xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/lid-action-on-battery -n -t int -s 1
     xfconf-query -c xfce4-power-manager -p /xfce4-power-manager/lid-action-on-ac -n -t int -s 1
+
+## Audífonos Bluetooth
+
+Si el Bluetooth funciona pero los audífonos no se conectan como salida de sonido, falta el módulo de audio Bluetooth de PipeWire:
+
+    sudo apt install -y libspa-0.2-bluetooth
+    systemctl --user restart wireplumber pipewire pipewire-pulse
+
+Después se enlazan normalmente desde el ícono de Bluetooth.
+
+## Captura de pantalla (atajos estilo Mac)
+
+El teclado no tiene tecla Imprimir Pantalla. Con el teclado en español, Xfce lee Shift+3 como "·" y Shift+4 como "$", así que los atajos se crean así:
+
+    xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Shift><Super>periodcentered" -n -t string -s "xfce4-screenshooter -f"
+    xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Shift><Super>dollar" -n -t string -s "xfce4-screenshooter -r"
+
+- Shift + Cmd + 3: pantalla completa
+- Shift + Cmd + 4: seleccionar una zona
